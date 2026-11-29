@@ -4,6 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="theme-color" content="#f6f3e7" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E🌱%3C/text%3E%3C/svg%3E" />
   <title>Fazendinha Feliz — Seu cantinho no campo</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +32,15 @@
       <section class="game-area" id="gameArea">
         <div class="farm-heading"><div><div class="eyebrow">SEU CANTINHO NO CAMPO <span>✦</span></div><h1>Bom dia, Clara! <span class="wave">👋</span></h1><p>Seu jardim está uma belezura hoje.</p></div><div class="heading-actions"><button class="soft-btn" id="weatherBtn">☁️ <span>Previsão</span></button><button class="primary-btn" id="expandBtn">＋ <span>Expandir fazenda</span></button></div></div>
         <div class="farm-toolbar"><div class="toolbar-left"><div class="farm-switch"><button class="selected">🌱 <span>Horta</span></button><button>🌳 <span>Pomar</span><small>novo</small></button></div><div class="farm-date"><span id="dateIcon">📅</span><span><b id="dateText">Dia 1 da Primavera</b><small id="clockText">09:41 · tempo bom</small></span></div></div><div class="tool-actions"><button class="tool-btn" id="waterAll"><span>💧</span> Regar tudo</button><button class="tool-btn" id="stealBtn"><span>🦊</span> Passeio do Astuto <i class="notification-dot"></i></button></div></div>
-        <div class="farm-scene"><div class="scene-sun">☀️</div><div class="scene-cloud scene-cloud-a">☁️</div><div class="scene-cloud scene-cloud-b">☁️</div><div class="scene-bird bird-a">⌁</div><div class="scene-bird bird-b">⌁</div><div class="scene-hill hill-one"></div><div class="scene-hill hill-two"></div><div class="scene-tree tree-left">🌳</div><div class="scene-tree tree-right">🌲</div><div class="fence fence-top"></div><div class="fence fence-left"></div><div class="fence fence-right"></div><div class="farm-grid" id="farmGrid" aria-label="Canteiros da fazenda"></div><div class="scene-flower flower-a">🌼</div><div class="scene-flower flower-b">🌸</div><div class="scene-flower flower-c">🌻</div><div class="scene-sign">Clara's<br><b>garden</b><span>♥</span></div><div class="scene-chicken">🐓</div><div class="scene-basket">🧺</div><div class="scene-water">💦</div><div class="scene-ground-label">A hortinha mais feliz do vale</div></div>
+        <div class="farm-scene">
+          <div id="scene3d" class="scene-3d"></div>
+          <div class="scene-overlay">
+            <span class="scene-hint"><span>🎮</span> Arraste para girar · role para aproximar · toque no canteiro</span>
+            <button class="view-reset" id="resetView" title="Recentralizar câmera">⟲ <span>Ver fazenda</span></button>
+            <span class="scene-caption">A hortinha mais feliz do vale</span>
+          </div>
+          <div id="plotFallback" class="sr-only" aria-label="Canteiros da fazenda"></div>
+        </div>
         <div class="bottom-row"><section class="seed-panel"><div class="panel-title"><div><span class="title-icon">🌰</span><div><h3>Suas sementinhas</h3><small>Escolha uma para plantar</small></div></div><button class="text-link" id="allSeeds">Ver todas <span>→</span></button></div><div id="seedList" class="seed-list"></div></section><section class="season-panel"><div class="season-top"><span class="season-art" id="seasonArt">🌷</span><div><small>ESTAÇÃO ATUAL</small><h3 id="seasonName">Primavera</h3></div><button id="seasonInfo" class="help-btn" title="Sobre as estações">?</button></div><p id="seasonCopy">A estação perfeita para florescer. Aproveite o bônus de crescimento!</p><div class="season-meter"><div class="season-meter-label"><span>Próxima estação</span><b id="nextSeason">☀️ Verão</b></div><div class="season-track"><i id="seasonProgress"></i></div><small id="seasonCountdown">6 dias restantes</small></div></section></div>
         <div class="tip-strip"><span>💡</span><p><b>Dica da vovó:</b> plante na estação certa para colher com qualidade especial. E não esqueça: plantinhas maduras precisam de carinho em até 24h!</p><button id="tipClose" aria-label="Fechar dica">×</button></div>
       </section>
@@ -40,6 +49,6 @@
   </div>
   <div class="toast-stack" id="toastStack" aria-live="polite"></div>
   <div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" id="modal" role="dialog" aria-modal="true"><button class="modal-close" id="modalClose">×</button><div id="modalContent"></div></section></div>
-  <script src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
