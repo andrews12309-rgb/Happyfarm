@@ -17,3 +17,14 @@
 - 🌍 [Create with OMGithub](https://go.ondev.store/).
 - 🧬 [Explore the remix source](https://github.com/andrews12309-rgb/Happyfarm).
 <!-- omgithub:readme:end -->
+
+## 🌱 Fazendinha Feliz 3D
+
+Uma fazendinha social jogável direto no navegador, com canteiros, estações, colheitas e vizinhos — agora em mundo 3D com câmera orbitável.
+
+- Clique/toque em um canteiro para plantar, regar ou colher.
+- Arraste para girar a câmera, use a roda ou pinça para aproximar e o botão **Ver fazenda** para recentralizar.
+- Plantações maduras murcham após 24h; cultivos fora da estação crescem mais devagar e rendem menos.
+- O Astuto pode levar uma colheita madura uma vez por dia.
+
+Abra `index.html` por um servidor local (por exemplo `python3 -m http.server 3002`) e diverta-se.
